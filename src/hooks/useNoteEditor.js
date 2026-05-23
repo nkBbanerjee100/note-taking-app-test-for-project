@@ -14,12 +14,12 @@ export const useNoteEditor = ({ selectedNoteId, onNoteCreated }) => {
       return;
     }
 
-    const note = noteManager.getNoteById(selectedNoteId);
-    if (note) {
-      setText(note.content);
-      setTitle(note.title);
-    }
-  }, [selectedNoteId]);
+  //   const note = noteManager.getNoteById(selectedNoteId);
+  //   if (note) {
+  //     setText(note.content);
+  //     setTitle(note.title);
+  //   }
+  // }, [selectedNoteId]);
 
   useEffect(() => {
     editorRef.current?.focus();
@@ -29,9 +29,10 @@ export const useNoteEditor = ({ selectedNoteId, onNoteCreated }) => {
     if (!selectedNoteId) {
       return null;
     }
+    return 
 
-    return noteManager.updateNote(selectedNoteId, { title, content: text });
-  }, [selectedNoteId, text, title]);
+  //   return noteManager.updateNote(selectedNoteId, { title, content: text });
+  // }, [selectedNoteId, text, title]);
 
   const handleCreateNew = useCallback(() => {
     const newNote = noteManager.createNote(title || DEFAULT_NOTE_TITLE, text);
