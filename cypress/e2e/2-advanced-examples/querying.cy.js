@@ -109,6 +109,10 @@ context('Querying', () => {
 
       // Best. Insulated from all changes.
       cy.get('[data-cy=submit]').click()
+
     })
+
   })
+
+
 })
