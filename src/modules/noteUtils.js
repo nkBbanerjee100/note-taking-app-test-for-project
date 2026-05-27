@@ -47,6 +47,10 @@ export const matchesSearchQuery = (note, query = '') => {
 };
 
 export const countWords = (text = '') => {
+
   const trimmed = text.trim();
+
   return trimmed ? trimmed.split(/\s+/).length : 0;
+
+
 };

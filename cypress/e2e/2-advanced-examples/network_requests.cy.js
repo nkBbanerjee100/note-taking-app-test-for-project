@@ -158,6 +158,10 @@ context('Network Requests', () => {
     cy.wait('@putComment')
 
     // our 404 statusCode logic in scripts.js executed
+
     cy.get('.network-put-comment').should('contain', message)
+
   })
+
+
 })
