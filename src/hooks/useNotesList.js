@@ -15,39 +15,39 @@ export const useNotesList = () => {
   const [searchQuery, setSearchQuery] = React.useState('');
   const [loading, setLoading] = React.useState(true);
 
+
+
   const loadNotes = React.useCallback(() => {
+
+    setLoading(true);
+
     try {
-      setLoading(true);
-      setNotes(noteManager.getAllNotes());
-    } catch (error) {
-      console.error('Failed to load notes:', error);
-    } finally {
-      setLoading(false);
+
     }
+
   }, []);
 
+
+
+  // Subscribe once on mount and clean up on unmount
+
   React.useEffect(() => {
+
     loadNotes();
 
-    const unsubscribers = NOTE_EVENTS.map((eventName) =>
-      eventSystem.on(eventName, loadNotes)
-    );
-
-    return () => {
-      unsubscribers.forEach((unsubscribe) => unsubscribe());
-    };
-  }, [loadNotes]);
-
-  const filteredNotes = React.useMemo(
-    () => notes.filter((note) => matchesSearchQuery(note, searchQuery)),
     [notes, searchQuery]
+
   );
 
-  return {
-    notes,
-    filteredNotes,
-    loading,
-    searchQuery,
-    setSearchQuery,
-  };
+
+
+
+
+
+
+
+
+
+  return { notes, filteredNotes, loading, searchQuery, setSearchQuery };
+
 };

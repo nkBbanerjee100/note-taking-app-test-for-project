@@ -23,64 +23,71 @@ export function AuthProvider({ children }) {
       .then((data) => setCurrentUser(data.user))
       .catch(() => localStorage.removeItem('auth_token'))
       .finally(() => setLoading(false));
+
   }, []);
 
-  const login = useCallback(async (username, password) => {
-    setError(null);
-    try {
-      const res = await fetch(`${API_URL}/login`, {
-        method: 'POST',
+
+
+  const handleAuthResponse = useCallback(async (res) => {
+
+    const data = await res.json();
+
+    if (!res.ok) throw new Error(data.error || 'Authentication failed');
+
+    localStorage.setItem('auth_token', data.token);
+
+    setCurrentUser(data.user);
+
         headers: { 'Content-Type': 'application/json' },
+
         body: JSON.stringify({ username, password })
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'Login failed');
-      localStorage.setItem('auth_token', data.token);
-      setCurrentUser(data.user);
-      appLogger.info(`Login success: ${data.user.username}`);
-      return { success: true };
-    } catch (err) {
-      appLogger.error(`Login failed: ${err.message}`);
-      setError(err.message);
-      return { success: false, error: err.message };
-    }
-  }, []);
 
-  const signup = useCallback(async (username, email, password) => {
-    setError(null);
-    try {
-      const res = await fetch(`${API_URL}/signup`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ username, email, password })
       });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'Signup failed');
-      localStorage.setItem('auth_token', data.token);
-      setCurrentUser(data.user);
-      appLogger.info(`Signup success: ${data.user.username}`);
+
+
+
+
+
+
+      const user = await handleAuthResponse(res);
+
+      appLogger.info(`Login success: ${user.username}`);
+
       return { success: true };
+
     } catch (err) {
+        headers: { 'Content-Type': 'application/json' },
+
+        body: JSON.stringify({ username, email, password })
+
+      });
+
+
+
+
+
+
+      const user = await handleAuthResponse(res);
+
+      appLogger.info(`Signup success: ${user.username}`);
+
+      return { success: true };
+
+    } catch (err) {
+
       appLogger.error(`Signup failed: ${err.message}`);
+
       setError(err.message);
+
       return { success: false, error: err.message };
+
     }
-  }, []);
+
+
+  }, [handleAuthResponse]);
+
+
 
   const logout = useCallback(() => {
+
     appLogger.info(`Logout: ${currentUser?.username}`);
-    localStorage.removeItem('auth_token');
-    setCurrentUser(null);
-  }, [currentUser]);
-
-  return (
-    <AuthContext.Provider value={{ currentUser, login, signup, logout, loading, error }}>
-      {children}
-    </AuthContext.Provider>
-  );
-}
-
-export function useAuth() {
-  const ctx = useContext(AuthContext);
-  return ctx;
-}
