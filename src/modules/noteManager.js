@@ -54,23 +54,24 @@ class NoteManager {
     if (!existingNote) {
       this.logger.warn(`Cannot update missing note: ${id}`);
       return null;
+
     }
+
+
+
+    // Correctly merge the existing note with updates
 
     const updatedNote = normalizeNotePayload({
-      existingNote,
+
+
+      ...existingNote,
+
       ...updates,
+
       updatedAt: new Date().toISOString(),
+
     });
 
-    const saved = storage.updateNote(id, updatedNote);
-    if (!saved) {
-      return null;
-    }
-
-    this.logger.info(`Note updated: ${id}`);
-    eventSystem.emit(AppEvents.NOTE_UPDATED, updatedNote);
-    return updatedNote;
-  }
 
   deleteNote(id) {
     const deleted = storage.deleteNote(id);
@@ -141,6 +142,10 @@ class NoteManager {
   }
 }
 
+
 const noteManager = new NoteManager();
+
+
+
 
 export { NoteManager, noteManager };

@@ -1,115 +1,214 @@
-/**
- * Logger Module - Centralized logging system for the entire application
- * Provides different log levels and timestamps for monitoring app behavior
- */
+// src/modules/logger.js
 
-const LogLevel = {
+/**
+
+ * Logger Module - Centralized logging system for the entire application
+
+ * Provides different log levels and timestamps for monitoring app behavior
   DEBUG: 'DEBUG',
+
   INFO: 'INFO',
+
   WARN: 'WARN',
-  ERROR: 'ERROR'
+
+
+  ERROR: 'ERROR',
+
 };
 
-class Logger {
-  constructor(moduleName = 'App') {
-    this.moduleName = moduleName;
-    this.logs = [];
-    this.maxLogs = 100;
     this.console = typeof console !== 'undefined' ? console : null;
+
   }
 
-  /**
-   * Generate timestamp in HH:MM:SS format
-   */
+
+
+
+
+
+  /** Generate timestamp in HH:MM:SS format */
+
   getTimestamp() {
-    const now = new Date();
-    return now.toLocaleTimeString();
+
+
+
+    return new Date().toLocaleTimeString();
+
   }
 
-  /**
-   * Format log message with module name and timestamp
-   */
-  formatMessage(level, message, data = null) {
+
+
+
+
+
+
+  /** Format log message */
+
+  formatMessage(level, message, data) {
+
     const timestamp = this.getTimestamp();
+
     const baseMsg = `[${timestamp}] [${this.moduleName}] [${level}] ${message}`;
+
     return { baseMsg, timestamp, data };
+
   }
 
-  /**
-   * Store log in memory (limited to maxLogs entries)
-   */
+
+
+
+
+
+  /** Store log in memory, respecting maxLogs */
+
   storeLog(level, message, data) {
-    const logEntry = {
+
+
+    const entry = {
+
       timestamp: this.getTimestamp(),
+
       module: this.moduleName,
+
       level,
+
       message,
-      data
+
+
+      data,
+
     };
-    
-    this.logs.push(logEntry);
-    
-    // Keep logs array at maxLogs size
-    if (this.logs.length > this.maxLogs) {
-      this.logs.shift();
-    }
+
+
+
+
+
+
+
+
+    this.logs.push(entry);
+
+    if (this.logs.length > this.maxLogs) this.logs.shift();
+
   }
+
+
 
   debug(message, data = null) {
-    const formatted = this.formatMessage(LogLevel.DEBUG, message, data);
-    if (this.console) this.console.log(formatted.baseMsg, data || '');
+
+
+
+    const { baseMsg } = this.formatMessage(LogLevel.DEBUG, message, data);
+
+    if (this.console) this.console.log(baseMsg, data ?? '');
+
     this.storeLog(LogLevel.DEBUG, message, data);
+
   }
+
+
 
   info(message, data = null) {
-    const formatted = this.formatMessage(LogLevel.INFO, message, data);
-    if (this.console) this.console.info(formatted.baseMsg, data || '');
+
+
+
+    const { baseMsg } = this.formatMessage(LogLevel.INFO, message, data);
+
+    if (this.console) this.console.info(baseMsg, data ?? '');
+
     this.storeLog(LogLevel.INFO, message, data);
+
   }
+
+
 
   warn(message, data = null) {
-    const formatted = this.formatMessage(LogLevel.WARN, message, data);
-    if (this.console) this.console.warn(formatted.baseMsg, data || '');
+
+
+
+    const { baseMsg } = this.formatMessage(LogLevel.WARN, message, data);
+
+    if (this.console) this.console.warn(baseMsg, data ?? '');
+
     this.storeLog(LogLevel.WARN, message, data);
+
   }
+
+
 
   error(message, data = null) {
-    const formatted = this.formatMessage(LogLevel.ERROR, message, data);
-    if (this.console) this.console.error(formatted.baseMsg, data || '');
+
+
+
+    const { baseMsg } = this.formatMessage(LogLevel.ERROR, message, data);
+
+    if (this.console) this.console.error(baseMsg, data ?? '');
+
     this.storeLog(LogLevel.ERROR, message, data);
+
   }
 
-  /**
-   * Get all stored logs
-   */
+
+
+
+
+
+  /** Retrieve a copy of stored logs */
+
   getLogs() {
+
     return [...this.logs];
+
   }
 
-  /**
-   * Clear stored logs
-   */
+
+
+
+
+
+  /** Clear stored logs */
+
   clearLogs() {
+
     this.logs = [];
+
     this.info('Logs cleared');
+
   }
 
-  /**
-   * Get logs by level
-   */
+
+
+
+
+
+  /** Get logs filtered by level */
+
   getLogsByLevel(level) {
-    return this.logs.filter(log => log.level === level);
+
+
+    return this.logs.filter((log) => log.level === level);
+
   }
 
-  /**
-   * Export logs as JSON
-   */
+
+
+
+
+
+  /** Export logs as pretty‑printed JSON */
+
   exportLogs() {
+
     return JSON.stringify(this.logs, null, 2);
+
   }
+
 }
 
-// Create app-wide logger instance
+
+
+
 const appLogger = new Logger('AppLogger');
+
+
 
 export { Logger, LogLevel, appLogger };
