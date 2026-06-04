@@ -36,111 +36,130 @@ class NoteManager {
       content,
       tags,
       createdAt: now,
+
       updatedAt: now,
+
     });
 
-    const saved = storage.addNote(note);
-    if (!saved) {
-      return null;
-    }
+
+
+
+
+
+
+    if (!storage.addNote(note)) return null;
 
     this.logger.info(`Note created: ${note.id}`);
+
     eventSystem.emit(AppEvents.NOTE_CREATED, note);
+
     return note;
+
   }
+
+
 
   updateNote(id, updates = {}) {
-    const existingNote = storage.getNoteById(id);
-    if (!existingNote) {
+
+
+
+    const existing = storage.getNoteById(id);
+
+    if (!existing) {
+
       this.logger.warn(`Cannot update missing note: ${id}`);
+
       return null;
+
     }
-
-    const updatedNote = normalizeNotePayload({
-      existingNote,
-      ...updates,
-      updatedAt: new Date().toISOString(),
-    });
-
-    const saved = storage.updateNote(id, updatedNote);
-    if (!saved) {
-      return null;
-    }
-
-    this.logger.info(`Note updated: ${id}`);
-    eventSystem.emit(AppEvents.NOTE_UPDATED, updatedNote);
-    return updatedNote;
   }
 
-  deleteNote(id) {
-    const deleted = storage.deleteNote(id);
-    if (deleted) {
-      this.logger.info(`Note deleted: ${id}`);
-      eventSystem.emit(AppEvents.NOTE_DELETED, { id });
-    }
-    return deleted;
-  }
 
-  searchNotes(query = '') {
-    return this.getAllNotes().filter((note) => matchesSearchQuery(note, query));
-  }
 
   getNotesByTag(tag) {
-    const normalizedTag = String(tag).trim().toLowerCase();
-    if (!normalizedTag) {
-      return [];
-    }
+
+
+
+
+
+
+    const normalized = String(tag).trim().toLowerCase();
+
+    if (!normalized) return [];
 
     return this.getAllNotes().filter((note) =>
-      (note.tags || []).some((entry) => entry.toLowerCase() === normalizedTag)
+
+
+      (note.tags || []).some((t) => t.toLowerCase() === normalized)
+
     );
+
   }
+
+
 
   addTag(noteId, tag) {
+
     const note = this.getNoteById(noteId);
-    if (!note) {
-      return null;
-    }
 
-    return this.updateNote(noteId, {
-      tags: [...(note.tags || []), tag],
-    });
-  }
 
-  removeTag(noteId, tag) {
-    const note = this.getNoteById(noteId);
-    if (!note) {
-      return null;
-    }
 
-    const normalizedTag = String(tag).trim().toLowerCase();
-    return this.updateNote(noteId, {
-      tags: (note.tags || []).filter((entry) => entry.toLowerCase() !== normalizedTag),
-    });
-  }
 
-  getStatistics() {
-    const notes = this.getAllNotes();
-    const allTags = notes.flatMap((note) => note.tags || []);
 
-    return {
-      totalNotes: notes.length,
-      totalWords: notes.reduce((sum, note) => sum + countWords(note.content), 0),
-      totalCharacters: notes.reduce((sum, note) => sum + (note.content || '').length, 0),
-      totalTags: new Set(allTags).size,
-      lastUpdated: notes[0]?.updatedAt ?? null,
-    };
-  }
+
+
+
 
   clearAll() {
+
     const cleared = storage.clearAllNotes();
-    if (cleared) {
-      eventSystem.emit(AppEvents.NOTES_LOADED, []);
-    }
+
+
+
+
+    if (cleared) eventSystem.emit(AppEvents.NOTES_LOADED, []);
+
     return cleared;
+
   }
+
 }
+    if (!note) return null;
 
-const noteManager = new NoteManager();
+    const normalized = String(tag).trim().toLowerCase();
 
-export { NoteManager, noteManager };
+    return this.updateNote(noteId, {
+
+
+      tags: (note.tags || []).filter((t) => t.toLowerCase() !== normalized),
+
+    });
+
+  }
+
+
+
+  getStatistics() {
+
+    const notes = this.getAllNotes();
+
+
+
+    const allTags = notes.flatMap((n) => n.tags || []);
+
+    return {
+
+      totalNotes: notes.length,
+
+
+
+      totalWords: notes.reduce((s, n) => s + countWords(n.content), 0),
+
+      totalCharacters: notes.reduce((s, n) => s + (n.content || '').length, 0),
+
+      totalTags: new Set(allTags).size,
+
+      lastUpdated: notes[0]?.updatedAt ?? null,
+
+    };
+

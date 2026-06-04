@@ -3,119 +3,263 @@
 context('Traversal', () => {
   beforeEach(() => {
     cy.visit('https://example.cypress.io/commands/traversal')
+
   })
 
-  it('.children() - get child DOM elements', () => {
-    // https://on.cypress.io/children
-    cy.get('.traversal-breadcrumb')
-      .children('.active')
-      .should('contain', 'Data')
-  })
 
-  it('.closest() - get closest ancestor DOM element', () => {
-    // https://on.cypress.io/closest
-    cy.get('.traversal-badge')
-      .closest('ul')
-      .should('have.class', 'list-group')
-  })
 
-  it('.eq() - get a DOM element at a specific index', () => {
-    // https://on.cypress.io/eq
-    cy.get('.traversal-list>li')
-      .eq(1).should('contain', 'siamese')
-  })
 
-  it('.filter() - get DOM elements that match the selector', () => {
-    // https://on.cypress.io/filter
-    cy.get('.traversal-nav>li')
-      .filter('.active').should('contain', 'About')
-  })
 
-  it('.find() - get descendant DOM elements of the selector', () => {
-    // https://on.cypress.io/find
-    cy.get('.traversal-pagination')
-      .find('li').find('a')
-      .should('have.length', 7)
-  })
 
-  it('.first() - get first DOM element', () => {
-    // https://on.cypress.io/first
-    cy.get('.traversal-table td')
-      .first().should('contain', '1')
-  })
 
-  it('.last() - get last DOM element', () => {
-    // https://on.cypress.io/last
-    cy.get('.traversal-buttons .btn')
-      .last().should('contain', 'Submit')
-  })
 
-  it('.next() - get next sibling DOM element', () => {
-    // https://on.cypress.io/next
-    cy.get('.traversal-ul')
-      .contains('apples').next().should('contain', 'oranges')
-  })
 
-  it('.nextAll() - get all next sibling DOM elements', () => {
-    // https://on.cypress.io/nextall
-    cy.get('.traversal-next-all')
-      .contains('oranges')
-      .nextAll().should('have.length', 3)
-  })
+  const runTest = (description, selector, action, assertion) => {
 
-  it('.nextUntil() - get next sibling DOM elements until next el', () => {
-    // https://on.cypress.io/nextuntil
-    cy.get('#veggies')
-      .nextUntil('#nuts').should('have.length', 3)
-  })
+    it(description, () => {
 
-  it('.not() - remove DOM elements from set of DOM elements', () => {
-    // https://on.cypress.io/not
-    cy.get('.traversal-disabled .btn')
-      .not('[disabled]').should('not.contain', 'Disabled')
-  })
+      const chain = cy.get(selector)
 
-  it('.parent() - get parent DOM element from DOM elements', () => {
-    // https://on.cypress.io/parent
-    cy.get('.traversal-mark')
-      .parent().should('contain', 'Morbi leo risus')
-  })
+      const result = action(chain)
 
-  it('.parents() - get parent DOM elements from DOM elements', () => {
-    // https://on.cypress.io/parents
-    cy.get('.traversal-cite')
-      .parents().should('match', 'blockquote')
-  })
+      assertion(result)
 
-  it('.parentsUntil() - get parent DOM elements from DOM elements until el', () => {
-    // https://on.cypress.io/parentsuntil
-    cy.get('.clothes-nav')
-      .find('.active')
-      .parentsUntil('.clothes-nav')
-      .should('have.length', 2)
-  })
+    })
 
-  it('.prev() - get previous sibling DOM element', () => {
-    // https://on.cypress.io/prev
-    cy.get('.birds').find('.active')
-      .prev().should('contain', 'Lorikeets')
-  })
+  }
 
-  it('.prevAll() - get all previous sibling DOM elements', () => {
-    // https://on.cypress.io/prevall
-    cy.get('.fruits-list').find('.third')
-      .prevAll().should('have.length', 2)
-  })
 
-  it('.prevUntil() - get all previous sibling DOM elements until el', () => {
-    // https://on.cypress.io/prevuntil
-    cy.get('.foods-list').find('#nuts')
-      .prevUntil('#veggies').should('have.length', 3)
-  })
 
-  it('.siblings() - get all sibling DOM elements', () => {
-    // https://on.cypress.io/siblings
-    cy.get('.traversal-pills .active')
-      .siblings().should('have.length', 2)
-  })
+
+
+
+
+
+
+  runTest('.children() - get child DOM elements', '.traversal-breadcrumb',
+
+    (el) => el.children('.active'),
+
+    (res) => res.should('contain', 'Data'))
+
+
+
+
+
+
+
+
+  runTest('.closest() - get closest ancestor DOM element', '.traversal-badge',
+
+    (el) => el.closest('ul'),
+
+    (res) => res.should('have.class', 'list-group'))
+
+
+
+
+
+
+
+
+  runTest('.eq() - get a DOM element at a specific index', '.traversal-list>li',
+
+    (el) => el.eq(1),
+
+    (res) => res.should('contain', 'siamese'))
+
+
+
+
+
+
+
+
+
+  runTest('.filter() - get DOM elements that match the selector', '.traversal-nav>li',
+
+    (el) => el.filter('.active'),
+
+    (res) => res.should('contain', 'About'))
+
+
+
+
+
+
+
+
+  runTest('.find() - get descendant DOM elements of the selector', '.traversal-pagination',
+
+    (el) => el.find('li').find('a'),
+
+    (res) => res.should('have.length', 7))
+
+
+
+
+
+
+
+
+  runTest('.first() - get first DOM element', '.traversal-table td',
+
+    (el) => el.first(),
+
+    (res) => res.should('contain', '1'))
+
+
+
+
+
+
+
+
+  runTest('.last() - get last DOM element', '.traversal-buttons .btn',
+
+    (el) => el.last(),
+
+    (res) => res.should('contain', 'Submit'))
+
+
+
+
+
+
+
+
+
+  runTest('.next() - get next sibling DOM element', '.traversal-ul',
+
+    (el) => el.contains('apples').next(),
+
+    (res) => res.should('contain', 'oranges'))
+
+
+
+
+
+
+
+
+  runTest('.nextAll() - get all next sibling DOM elements', '.traversal-next-all',
+
+    (el) => el.contains('oranges').nextAll(),
+
+    (res) => res.should('have.length', 3))
+
+
+
+
+
+
+
+
+  runTest('.nextUntil() - get next sibling DOM elements until next el', '#veggies',
+
+    (el) => el.nextUntil('#nuts'),
+
+    (res) => res.should('have.length', 3))
+
+
+
+
+
+
+
+
+  runTest('.not() - remove DOM elements from set of DOM elements', '.traversal-disabled .btn',
+
+    (el) => el.not('[disabled]'),
+
+    (res) => res.should('not.contain', 'Disabled'))
+
+
+
+
+
+
+
+
+  runTest('.parent() - get parent DOM element from DOM elements', '.traversal-mark',
+
+    (el) => el.parent(),
+
+    (res) => res.should('contain', 'Morbi leo risus'))
+
+
+
+
+
+
+
+
+
+
+  runTest('.parents() - get parent DOM elements from DOM elements', '.traversal-cite',
+
+    (el) => el.parents(),
+
+    (res) => res.should('match', 'blockquote'))
+
+
+
+
+
+
+
+
+  runTest('.parentsUntil() - get parent DOM elements from DOM elements until el', '.clothes-nav',
+
+    (el) => el.find('.active').parentsUntil('.clothes-nav'),
+
+    (res) => res.should('have.length', 2))
+
+
+
+
+
+
+
+
+  runTest('.prev() - get previous sibling DOM element', '.birds',
+
+    (el) => el.find('.active').prev(),
+
+    (res) => res.should('contain', 'Lorikeets'))
+
+
+
+
+
+
+
+
+  runTest('.prevAll() - get all previous sibling DOM elements', '.fruits-list',
+
+    (el) => el.find('.third').prevAll(),
+
+    (res) => res.should('have.length', 2))
+
+
+
+
+
+
+
+
+  runTest('.prevUntil() - get all previous sibling DOM elements until el', '.foods-list',
+
+    (el) => el.find('#nuts').prevUntil('#veggies'),
+
+    (res) => res.should('have.length', 3))
+
+
+
+  runTest('.siblings() - get all sibling DOM elements', '.traversal-pills .active',
+
+    (el) => el.siblings(),
+
+    (res) => res.should('have.length', 2))
+
 })

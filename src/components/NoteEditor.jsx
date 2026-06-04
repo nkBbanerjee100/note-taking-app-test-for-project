@@ -11,62 +11,127 @@ const NoteEditor = ({ selectedNoteId, onNoteCreated }) => {
     setTitle,
     handleSave,
     handleCreateNew,
+
   } = useNoteEditor({ selectedNoteId, onNoteCreated });
 
-  return (
-    <div className="note-editor">
-      {selectedNoteId ? (
-        <>
-          <div className="editor-header">
-            <input
-              type="text"
-              value={title}
-              onChange={(e) => setTitle(e.target.value)}
-              className="editor-title-input"
-              placeholder="Note title..."
-            />
-            <button onClick={handleSave} className="save-status">💾 Save</button>
-          </div>
-          <textarea
-            ref={editorRef}
-            value={text}
-            onChange={(e) => setText(e.target.value)}
-            className="editor-content-textarea"
-            placeholder="Start typing..."
-          />
-        </>
-      ) : (
-        <>
-          <h2>No note selected. Create a new one:</h2>
-          <input
-            type="text"
-            value={title}
-            onChange={(e) => setTitle(e.target.value)}
-            className="editor-title-input"
-            placeholder="Note title..."
-          />
-          <textarea
-            ref={editorRef}
-            value={text}
-            onChange={(e) => setText(e.target.value)}
-            className="editor-content-textarea"
-            placeholder="Start typing..."
-          />
-          <button onClick={handleCreateNew} style={{
-            padding: '10px 16px',
-            backgroundColor: '#667eea',
-            color: 'white',
-            border: 'none',
-            borderRadius: '6px',
-            cursor: 'pointer',
-            fontWeight: '600',
-            fontSize: '14px',
-            transition: 'all 0.2s ease'
-          }}>➕ Create Note</button>
-        </>
-      )}
-    </div>
+
+
+  const renderEditorFields = (
+
+    <>\n      <input\n        type=\"text\"\n        value={title}\n        onChange={(e) => setTitle(e.target.value)}\n        className=\"editor-title-input\"\n        placeholder=\"Note title...\"\n      />\n      <textarea\n        ref={editorRef}\n        value={text}\n        onChange={(e) => setText(e.target.value)}\n        className=\"editor-content-textarea\"\n        placeholder=\"Start typing...\"\n      />\n    </>
+
   );
+
+
+
+  return (
+
+    <div className="note-editor">
+
+      {selectedNoteId ? (
+
+        <>
+
+          <div className="editor-header">
+
+
+
+
+
+
+
+
+            {renderEditorFields}
+
+            <button onClick={handleSave} className="save-status">💾 Save</button>
+
+          </div>
+
+
+
+
+
+
+
+
+        </>
+
+      ) : (
+
+        <>
+
+          <h2>No note selected. Create a new one:</h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+          {renderEditorFields}
+
+          <button
+
+            onClick={handleCreateNew}
+
+            style={{
+
+              padding: '10px 16px',
+
+              backgroundColor: '#667eea',
+
+              color: 'white',
+
+              border: 'none',
+
+              borderRadius: '6px',
+
+              cursor: 'pointer',
+
+              fontWeight: '600',
+
+              fontSize: '14px',
+
+              transition: 'all 0.2s ease',
+
+            }}
+
+          >
+
+            ➕ Create Note
+
+          </button>
+
+        </>
+
+      )}
+
+    </div>
+
+  );
+
 };
+
+
+
 
 export default NoteEditor;

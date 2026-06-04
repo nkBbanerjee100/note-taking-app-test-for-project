@@ -30,20 +30,20 @@ function NoteItem({ note, isSelected, onSelect }) {
     <div
       className={`note-item ${isSelected ? 'selected' : ''}`}
       onClick={onSelect}
+
     >
+
       <div className="note-item-header">
-        <h3 className="note-item-title">{note.title}</h3>
+
+
+        <h3 className="note-item-title }}>{note.title}</h3>
+
         <button
+
           className="delete-btn"
+
           onClick={handleDelete}
-          title="Delete note"
-        >
-          ✕
-        </button>
-      </div>
-      
-      <p className="note-item-content">{truncateContent(note.content || '')}</p>
-      
+
       <div className="note-item-footer">
         <span className="note-item-date">{formatDate(note.updatedAt)}</span>
         {note.tags && note.tags.length > 0 && (
@@ -56,6 +56,10 @@ function NoteItem({ note, isSelected, onSelect }) {
       </div>
     </div>
   );
+
 }
+
+
+
 
 export default React.memo(NoteItem);
