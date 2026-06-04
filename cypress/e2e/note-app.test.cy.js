@@ -26,6 +26,10 @@ describe('note app e2e', () => {
 
     cy.on('window:confirm', () => true);
     cy.get('.delete-btn').click();
+
     cy.contains('No notes found').should('be.visible');
+
   });
+
+
 });

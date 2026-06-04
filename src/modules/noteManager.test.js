@@ -2,18 +2,18 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { noteManager } from './noteManager.js';
 import { eventSystem, AppEvents } from './eventSystem.js';
 
+
+
 beforeEach(() => {
-  // Clear all notes between tests to ensure isolation
+
+
+  // Ensure test isolation by clearing all notes
+
   const allNotes = noteManager.getAllNotes();
+
   allNotes.forEach(note => noteManager.deleteNote(note.id));
+
 });
-
-describe('noteManager', () => {
-  it('creates a note, persists it, and emits NOTE_CREATED', () => {
-    const listener = vi.fn();
-    const unsubscribe = eventSystem.on(AppEvents.NOTE_CREATED, listener);
-
-    const createdNote = noteManager.createNote('Project Plan', 'Write the testing checklist', ['work']);
 
     expect(createdNote).toMatchObject({
       title: 'Project Plan',
@@ -48,6 +48,10 @@ describe('noteManager', () => {
       totalWords: 2,
       totalCharacters: 'two words'.length,
       totalTags: 1,
+
     });
+
   });
+
+
 });

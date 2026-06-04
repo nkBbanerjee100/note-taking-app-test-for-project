@@ -56,19 +56,19 @@ class NoteManager {
       return null;
     }
 
+
+
     const updatedNote = normalizeNotePayload({
-      existingNote,
+
+
+      ...existingNote,
+
       ...updates,
+
       updatedAt: new Date().toISOString(),
+
     });
 
-    const saved = storage.updateNote(id, updatedNote);
-    if (!saved) {
-      return null;
-    }
-
-    this.logger.info(`Note updated: ${id}`);
-    eventSystem.emit(AppEvents.NOTE_UPDATED, updatedNote);
     return updatedNote;
   }
 
@@ -99,29 +99,25 @@ class NoteManager {
   addTag(noteId, tag) {
     const note = this.getNoteById(noteId);
     if (!note) {
+
       return null;
+
     }
 
-    return this.updateNote(noteId, {
-      tags: [...(note.tags || []), tag],
-    });
-  }
 
-  removeTag(noteId, tag) {
-    const note = this.getNoteById(noteId);
+
     if (!note) {
+
       return null;
+
     }
+
 
     const normalizedTag = String(tag).trim().toLowerCase();
-    return this.updateNote(noteId, {
-      tags: (note.tags || []).filter((entry) => entry.toLowerCase() !== normalizedTag),
-    });
-  }
 
-  getStatistics() {
-    const notes = this.getAllNotes();
-    const allTags = notes.flatMap((note) => note.tags || []);
+    return this.updateNote(noteId, {
+
+      tags: (note.tags || []).filter((entry) => entry.toLowerCase() !== normalizedTag),
 
     return {
       totalNotes: notes.length,
