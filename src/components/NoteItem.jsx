@@ -8,54 +8,94 @@ import { appLogger } from '../modules/logger.js';
 import { noteManager } from '../modules/noteManager.js';
 import './NoteItem.css';
 
+
+
 function NoteItem({ note, isSelected, onSelect }) {
-  const formatDate = (isoString) => {
-    const date = new Date(isoString);
-    return date.toLocaleDateString() + ' ' + date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+
+
+
+  const formatDate = (iso) => {
+
+    const d = new Date(iso);
+
+    return `${d.toLocaleDateString()} ${d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`;
+
   };
 
-  const truncateContent = (content, maxLength = 80) => {
-    return content.length > maxLength ? content.substring(0, maxLength) + '...' : content;
-  };
+
+
+
+
+
+  const truncate = (text, max = 80) => (text?.length > max ? `${text.substring(0, max)}...` : text);
+
+
 
   const handleDelete = (e) => {
+
     e.stopPropagation();
-    if (confirm(`Delete note "${note.title}"?`)) {
+
+
+    if (window.confirm(`Delete note "${note.title}"?`)) {
+
       noteManager.deleteNote(note.id);
+
       appLogger.info(`NoteItem: Deleted note ${note.id}`);
+
     }
+
   };
 
-  return (
-    <div
-      className={`note-item ${isSelected ? 'selected' : ''}`}
-      onClick={onSelect}
-    >
-      <div className="note-item-header">
-        <h3 className="note-item-title">{note.title}</h3>
-        <button
-          className="delete-btn"
-          onClick={handleDelete}
-          title="Delete note"
-        >
-          ✕
-        </button>
-      </div>
-      
-      <p className="note-item-content">{truncateContent(note.content || '')}</p>
-      
-      <div className="note-item-footer">
-        <span className="note-item-date">{formatDate(note.updatedAt)}</span>
-        {note.tags && note.tags.length > 0 && (
-          <div className="note-item-tags">
-            {note.tags.map(tag => (
-              <span key={tag} className="tag">{tag}</span>
-            ))}
-          </div>
-        )}
-      </div>
-    </div>
-  );
-}
 
-export default React.memo(NoteItem);
+
+  return (
+
+
+
+
+
+    <div className={`note-item ${isSelected ? 'selected' : ''}`} onClick={onSelect}>
+
+      <div className="note-item-header">
+
+        <h3 className="note-item-title">{note.title}</h3>
+
+
+
+
+
+
+        <button className="delete-btn" onClick={handleDelete} title="Delete note">
+
+          ✕
+
+        </button>
+
+      </div>
+
+
+
+
+      <p className="note-item-content">{truncate(note.content)}</p>
+
+      <div className="note-item-footer">
+
+        <span className="note-item-date">{formatDate(note.updatedAt)}</span>
+
+
+        {note.tags?.length > 0 && (
+
+          <div className="note-item-tags">
+
+
+
+            {note.tags.map((t) => (
+
+              <span key={t} className="tag">{t}</span>
+
+            ))}
+
+          </div>
+
+        )}

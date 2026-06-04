@@ -15,34 +15,34 @@ export function AuthProvider({ children }) {
     if (!token) {
       setLoading(false);
       return;
-    }
-    fetch(`${API_URL}/me`, {
-      headers: { Authorization: `Bearer ${token}` }
-    })
-      .then((r) => (r.ok ? r.json() : Promise.reject()))
-      .then((data) => setCurrentUser(data.user))
-      .catch(() => localStorage.removeItem('auth_token'))
-      .finally(() => setLoading(false));
-  }, []);
 
-  const login = useCallback(async (username, password) => {
-    setError(null);
-    try {
+    }
+
+    fetch(`${API_URL}/me`, {
+
+
+      headers: { Authorization: `Bearer ${token}` },
+
+    })
+
+      .then((r) => (r.ok ? r.json() : Promise.reject()))
+
+      .then((data) => setCurrentUser(data.user))
       const res = await fetch(`${API_URL}/login`, {
+
         method: 'POST',
+
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ username, password })
+
+
+        body: JSON.stringify({ username, password }),
+
       });
+
       const data = await res.json();
+
       if (!res.ok) throw new Error(data.error || 'Login failed');
-      localStorage.setItem('auth_token', data.token);
-      setCurrentUser(data.user);
-      appLogger.info(`Login success: ${data.user.username}`);
-      return { success: true };
-    } catch (err) {
-      appLogger.error(`Login failed: ${err.message}`);
-      setError(err.message);
-      return { success: false, error: err.message };
+
     }
   }, []);
 
@@ -50,20 +50,20 @@ export function AuthProvider({ children }) {
     setError(null);
     try {
       const res = await fetch(`${API_URL}/signup`, {
+
         method: 'POST',
+
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ username, email, password })
+
+
+        body: JSON.stringify({ username, email, password }),
+
       });
+
       const data = await res.json();
+
       if (!res.ok) throw new Error(data.error || 'Signup failed');
-      localStorage.setItem('auth_token', data.token);
-      setCurrentUser(data.user);
-      appLogger.info(`Signup success: ${data.user.username}`);
-      return { success: true };
-    } catch (err) {
-      appLogger.error(`Signup failed: ${err.message}`);
-      setError(err.message);
-      return { success: false, error: err.message };
+
     }
   }, []);
 
@@ -80,7 +80,12 @@ export function AuthProvider({ children }) {
   );
 }
 
+
+
 export function useAuth() {
-  const ctx = useContext(AuthContext);
-  return ctx;
+
+
+
+  return useContext(AuthContext);
+
 }

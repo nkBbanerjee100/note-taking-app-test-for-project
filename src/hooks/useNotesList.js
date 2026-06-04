@@ -8,46 +8,78 @@ const NOTE_EVENTS = [
   AppEvents.NOTE_UPDATED,
   AppEvents.NOTE_DELETED,
   AppEvents.NOTES_LOADED,
+
 ];
 
+
+
+/**
+
+ * Loads notes from the manager and safely handles errors.
+
+ */
+
+function loadAllNotes(setNotes, setLoading) {
+
+  try {
+
+    setLoading(true);
+
+    setNotes(noteManager.getAllNotes());
+
+  } catch (error) {
+
+    console.error('Failed to load notes:', error);
+
+  } finally {
+
+    setLoading(false);
+
+  }
+
+}
+
+
+
 export const useNotesList = () => {
+
   const [notes, setNotes] = React.useState([]);
+
   const [searchQuery, setSearchQuery] = React.useState('');
+
   const [loading, setLoading] = React.useState(true);
 
+
+
   const loadNotes = React.useCallback(() => {
-    try {
-      setLoading(true);
-      setNotes(noteManager.getAllNotes());
-    } catch (error) {
-      console.error('Failed to load notes:', error);
-    } finally {
-      setLoading(false);
-    }
+
+
+
+
+
+
+
+
+
+    loadAllNotes(setNotes, setLoading);
+
   }, []);
 
+
+
   React.useEffect(() => {
+
     loadNotes();
 
-    const unsubscribers = NOTE_EVENTS.map((eventName) =>
-      eventSystem.on(eventName, loadNotes)
-    );
+
+
+
+
+
+    const unsubscribers = NOTE_EVENTS.map((eventName) => eventSystem.on(eventName, loadNotes));
 
     return () => {
+
       unsubscribers.forEach((unsubscribe) => unsubscribe());
+
     };
-  }, [loadNotes]);
-
-  const filteredNotes = React.useMemo(
-    () => notes.filter((note) => matchesSearchQuery(note, searchQuery)),
-    [notes, searchQuery]
-  );
-
-  return {
-    notes,
-    filteredNotes,
-    loading,
-    searchQuery,
-    setSearchQuery,
-  };
-};

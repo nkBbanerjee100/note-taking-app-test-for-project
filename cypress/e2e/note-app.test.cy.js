@@ -1,31 +1,75 @@
 describe('note app e2e', () => {
-  beforeEach(() => {
-    cy.visit('/');
+
+
+
+  const clearLocalStorage = () => {
+
     cy.window().then((win) => {
+
       win.localStorage.clear();
+
     });
+
+  };
+
+
+
+  beforeEach(() => {
+
+    cy.visit('/');
+
+    clearLocalStorage();
+
     cy.reload();
+
   });
+
+
 
   it('creates, updates, filters, and deletes a note', () => {
+
     cy.contains('No note selected. Create a new one:');
 
-    cy.get('input[placeholder="Note title..."]').type('Cypress Note');
-    cy.get('textarea[placeholder="Start typing..."]').type('End-to-end confidence for note flows.');
+
+
+
+
+    const typeNote = (title, body) => {
+
+      cy.get('input[placeholder="Note title..."]').clear().type(title);
+
+      cy.get('textarea[placeholder="Start typing..."]').clear().type(body);
+
+    };
+
+
+
+    typeNote('Cypress Note', 'End-to-end confidence for note flows.');
+
     cy.contains('button', 'Create Note').click();
 
+
     cy.contains('.note-item-title', 'Cypress Note').should('be.visible');
+
     cy.contains('button', 'Save').should('be.visible');
 
-    cy.get('input[placeholder="Note title..."]').clear().type('Updated Cypress Note');
+
+
+
+    typeNote('Updated Cypress Note', 'End-to-end confidence for note flows.');
+
     cy.contains('button', 'Save').click();
+
     cy.contains('.note-item-title', 'Updated Cypress Note').should('be.visible');
 
-    cy.get('input[placeholder="Search notes..."]').type('updated');
-    cy.contains('.note-item-title', 'Updated Cypress Note').should('be.visible');
 
-    cy.on('window:confirm', () => true);
-    cy.get('.delete-btn').click();
-    cy.contains('No notes found').should('be.visible');
-  });
-});
+
+
+
+
+
+
+
+
+
+    cy.get('input[placeholder="Search notes...

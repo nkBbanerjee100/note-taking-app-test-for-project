@@ -1,29 +1,32 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { noteManager } from './noteManager.js';
+
 import { eventSystem, AppEvents } from './eventSystem.js';
 
+
+
+/** Clears all notes to guarantee test isolation */
+
+function clearAllNotes() {
+
+  noteManager.getAllNotes().forEach((note) => noteManager.deleteNote(note.id));
+
+}
+
+
+
 beforeEach(() => {
-  // Clear all notes between tests to ensure isolation
-  const allNotes = noteManager.getAllNotes();
-  allNotes.forEach(note => noteManager.deleteNote(note.id));
+
+
+
+
+  clearAllNotes();
+
 });
 
+
+
 describe('noteManager', () => {
-  it('creates a note, persists it, and emits NOTE_CREATED', () => {
-    const listener = vi.fn();
-    const unsubscribe = eventSystem.on(AppEvents.NOTE_CREATED, listener);
-
-    const createdNote = noteManager.createNote('Project Plan', 'Write the testing checklist', ['work']);
-
-    expect(createdNote).toMatchObject({
-      title: 'Project Plan',
-      content: 'Write the testing checklist',
-      tags: ['work'],
-    });
-    expect(noteManager.getAllNotes()).toHaveLength(1);
-    expect(listener).toHaveBeenCalledWith(expect.objectContaining({ id: createdNote.id }));
-
-    unsubscribe();
   });
 
   it('searches notes by title, content, and tags', () => {

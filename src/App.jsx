@@ -31,31 +31,81 @@ function App() {
   const switchView = useCallback((mode) => {
     setViewMode(mode);
     appLogger.info(`App view switched to ${mode}`);
+
   }, []);
 
-  return (
-    <AuthProvider>
-      <div className="app-container">
-        <AuthBar />
-        <AppHeader />
-        <ViewSwitcher viewMode={viewMode} onSwitch={switchView} />
-        {viewMode === 'notes' ? (
-          <div className="app-content">
-            <div className="sidebar">
-              <NoteList onSelectNote={handleSelectNote} selectedNoteId={selectedNoteId} />
-            </div>
-            <div className="main-content">
-              <NoteEditor selectedNoteId={selectedNoteId} onNoteCreated={handleNoteCreated} />
-            </div>
-          </div>
-        ) : (
-          <div className="crud-container">
-            <CRUDDemo />
-          </div>
-        )}
+
+
+  const renderNotesView = () => (
+
+    <div className="app-content">
+
+      <div className="sidebar">
+
+        <NoteList onSelectNote={handleSelectNote} selectedNoteId={selectedNoteId} />
+
       </div>
-    </AuthProvider>
+
+      <div className="main-content">
+
+        <NoteEditor selectedNoteId={selectedNoteId} onNoteCreated={handleNoteCreated} />
+
+      </div>
+
+    </div>
+
   );
+
+
+
+  const renderCrudView = () => (
+
+    <div className="crud-container">
+
+      <CRUDDemo />
+
+    </div>
+
+  );
+
+
+
+  return (
+
+    <AuthProvider>
+
+      <div className="app-container">
+
+        <AuthBar />
+
+        <AppHeader />
+
+        <ViewSwitcher viewMode={viewMode} onSwitch={switchView} />
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        {viewMode === 'notes' ? renderNotesView() : renderCrudView()}
+
+      </div>
+
+    </AuthProvider>
+
+  );
+
 }
+
+
 
 export default App;
